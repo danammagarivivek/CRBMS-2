@@ -1,0 +1,8 @@
+target/
+node_modules/
+.DS_Store
+*.log
+.idea/
+*.iml
+frontend/dist/
+frontend/node_modules/

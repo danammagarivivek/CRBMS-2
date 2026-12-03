@@ -1,0 +1,30 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: corporate-resource-booking-system
+
+server:
+  port: ${PORT:8085}
+  servlet:
+    context-path: /api/v1
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    expiration-ms: 86400000 # 24 Hours
+    refresh-expiration-ms: 604800000 # 7 Days
+  cors:
+    allowed-origins: ${FRONTEND_URL:"http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"}
+  oauth2:
+    allowed-domain: company.com
+  booking:
+    check-in-grace-period-minutes: 15
+    waitlist-claim-window-minutes: 15
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha

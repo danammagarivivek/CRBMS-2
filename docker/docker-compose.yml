@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: crbms-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: crbmsdb
+      MYSQL_USER: crbmsuser
+      MYSQL_PASSWORD: crbmspassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - crbms-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: crbms-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - crbms-network
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: crbms-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/crbmsdb?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: crbmsuser
+      SPRING_DATASOURCE_PASSWORD: crbmspassword
+      REDIS_HOST: redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - crbms-network
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: crbms-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - crbms-network
+
+networks:
+  crbms-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

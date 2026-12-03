@@ -1,0 +1,66 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:crbmsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  autoconfigure:
+    exclude:
+      - org.redisson.spring.starter.RedissonAutoConfigurationV2
+
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: demo-google-client-id
+            client-secret: demo-google-client-secret
+            scope:
+              - email
+              - profile
+              - openid
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: demo@gmail.com
+    password: demo-password
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+logging:
+  level:
+    root: INFO
+    com.crbms: DEBUG
+    org.springframework.security: INFO
+
+management:
+  health:
+    redis:
+      enabled: false
+    mail:
+      enabled: false
